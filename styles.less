@@ -1,0 +1,109 @@
+@primary: #2ec9cc;                // Основной цвет (зеленый)
+@border-radius: 12px;              // Радиус скругления
+@theme: light;                      // Тема оформления (light/dark)
+
+// Глобальные стили для body (вне карточки)
+body when (@theme = dark) {
+    background-color: #24282d;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+body when (@theme = light) {
+    background-color: #dfdcdc;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+// Принимает цвет фона и тени, задает базовые стили карточки
+.product-card-base(@bg-color; @shadow-color) {
+    background: @bg-color;
+    border-radius: @border-radius;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px fade(@shadow-color, 15%);
+    }
+}
+
+// Основной стиль карточки товара с вложенной структурой селекторов
+.product-card {
+    .product-card-base(#efeeee; darken(@primary, 30%));
+    max-width: 320px;
+    font-family: 'Segoe UI', sans-serif;
+    
+    // Вложенный элемент - изображение (использование & для обращения к родителю)
+    &__image {
+        width: 100%;
+        height: auto;        // Изменено с фиксированной на автоматическую
+        display: block;
+        border-bottom: 3px solid @primary;
+    }
+    
+    // Вложенный элемент - контентная область
+    &__content {
+        padding: 20px;
+    }
+    
+    // Вложенный элемент - название товара
+    &__title {
+        margin: 0 0 8px 0;
+        font-size: 1.5rem;
+        color: #2c3e50;
+        line-height: 1.3;
+        
+        // Псевдоэлемент в вложенной структуре
+        &::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: @primary;
+            margin-top: 8px;
+        }
+    }
+    
+    // Вложенный элемент - описание товара
+    &__description {
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        color: #7f8c8d;
+    }
+    
+    // Модификатор карточки для темной темы (условный блок)
+    & when (@theme = dark) {
+        .product-card-base(#2c3e50; white);
+        
+        .product-card__title {
+            color: #ecf0f1;
+            
+            &::after {
+                background: lighten(@primary, 10%);
+            }
+        }
+        
+        .product-card__description {
+            color: #bdc3c7;
+        }
+    }
+    
+    // Модификатор карточки с акцентной рамкой
+    &--accent {
+        border: 2px solid @primary;
+    }
+}
